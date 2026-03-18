@@ -1,0 +1,146 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .wrap {
+    background: #060606;
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+    max-width: 680px;
+    margin: 0 auto;
+    border: 2px solid #2a1500;
+  }
+
+  .top-banner {
+    background: linear-gradient(180deg, #0a0000 0%, #1a0500 60%, #2a0800 100%);
+    padding: 24px 20px 18px;
+    text-align: center;
+  }
+
+  .dungeon-gate { font-size: 70px; animation: gateShake 3s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(255,50,0,0.8)); display: block; margin-bottom: 6px; }
+  @keyframes gateShake { 0%,100%{transform:rotate(-2deg) scale(1)} 25%{transform:rotate(2deg) scale(1.04)} 50%{transform:rotate(-1deg) scale(1.02)} 75%{transform:rotate(3deg) scale(1.05)} }
+
+  .dungeon-title { font-family:'Cinzel',serif; font-size:30px; font-weight:900; color:#ff4400; text-shadow:0 0 20px #ff2200, 0 0 40px #ff0000; letter-spacing:4px; line-height:1.2; }
+  .tonight-tag { display:inline-block; background:#1a0000; border:1px solid #ff3300; border-radius:20px; color:#ff6644; font-size:11px; letter-spacing:3px; padding:4px 14px; margin-top:8px; }
+
+  .party-section { background:#0a0000; padding:16px 20px; border-top:1px solid #2a0800; border-bottom:1px solid #2a0800; }
+  .party-label { color:#554433; font-size:10px; letter-spacing:3px; text-align:center; margin-bottom:12px; }
+
+  .chars { display:flex; justify-content:center; align-items:flex-end; gap:8px; }
+  .char { display:flex; flex-direction:column; align-items:center; gap:4px; }
+
+  .av { font-size:44px; line-height:1; position:relative; }
+  .av-heal  { animation:healBob 2s ease-in-out infinite; filter:drop-shadow(0 0 8px #88ccff); }
+  .av-rogue { animation:rogueFade 2.5s ease-in-out infinite; filter:drop-shadow(0 0 6px #aa44ff); }
+  .av-pala  { animation:palaSpin 3s ease-in-out infinite; filter:drop-shadow(0 0 10px #ffcc00); }
+
+  @keyframes healBob  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  @keyframes rogueFade{ 0%,100%{opacity:1} 45%{opacity:0.25} 55%{opacity:0.25} }
+  @keyframes palaSpin { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+
+  .badge { font-size:9px; letter-spacing:1px; padding:2px 8px; border-radius:10px; font-weight:bold; }
+  .b-heal  { background:#0a1a25; border:1px solid #88ccff; color:#88ccff; }
+  .b-rogue { background:#150a1a; border:1px solid #aa44ff; color:#aa44ff; }
+  .b-pala  { background:#1a1200; border:1px solid #ffcc00; color:#ffcc00; }
+
+  .arrow-right { font-size:20px; color:#333; align-self:center; padding-bottom:20px; animation:arrowPulse 1s ease-in-out infinite; }
+  @keyframes arrowPulse { 0%,100%{opacity:0.3;transform:translateX(0)} 50%{opacity:1;transform:translateX(4px)} }
+
+  .boss-wrap { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .boss-av { font-size:56px; animation:bossRage 0.5s ease-in-out infinite; filter:drop-shadow(0 0 16px rgba(255,0,0,0.9)); }
+  @keyframes bossRage { 0%{transform:scale(1) rotate(-4deg)} 50%{transform:scale(1.1) rotate(4deg)} 100%{transform:scale(1) rotate(-4deg)} }
+  .boss-badge { font-size:9px; padding:2px 8px; border-radius:10px; background:#1a0000; border:1px solid #ff3300; color:#ff4444; letter-spacing:1px; }
+  .boss-hp { width:70px; height:5px; background:#1a0000; border-radius:3px; overflow:hidden; border:1px solid #440000; }
+  .boss-hp-fill { height:100%; width:100%; background:linear-gradient(90deg,#ff0000,#ff4400); animation:hpPulse 1s ease-in-out infinite; }
+  @keyframes hpPulse { 0%,100%{opacity:0.7} 50%{opacity:1} }
+
+  .main-bubble { background:#0d0d0d; border-left:3px solid #ff4400; padding:16px 20px; }
+  .line { font-size:15px; color:#ddd; line-height:2; }
+  .r{color:#ff4444;font-weight:bold} .g{color:#44ff88;font-weight:bold}
+  .y{color:#FFD700;font-weight:bold} .p{color:#cc88ff;font-weight:bold} .o{color:#ff8844;font-weight:bold}
+
+  .footer { background:#050505; border-top:1px solid #1a0500; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .dungeon-icon { font-size:26px; animation:dungeonFloat 2s ease-in-out infinite; }
+  @keyframes dungeonFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+  .footer-center { text-align:center; }
+  .footer-title { color:#ff4400; font-size:13px; font-family:'Cinzel',serif; letter-spacing:2px; }
+  .footer-sub { color:#443322; font-size:10px; letter-spacing:2px; margin-top:3px; }
+  .footer-right { text-align:right; color:#ff3333; font-size:12px; font-weight:bold; line-height:1.7; }
+
+  .pala-stack { position:relative; display:inline-block; }
+  .pala-sword {
+    position:absolute;
+    font-size:22px;
+    bottom:2px;
+    right:-10px;
+    transform:rotate(-35deg);
+    filter:drop-shadow(0 0 4px #ffcc00);
+    animation:swordGlow 1.5s ease-in-out infinite;
+  }
+  @keyframes swordGlow { 0%,100%{filter:drop-shadow(0 0 4px #ffcc00)} 50%{filter:drop-shadow(0 0 10px #ffee44)} }
+</style>
+
+<div class="wrap">
+  <div class="top-banner">
+    <span class="dungeon-gate">🏰</span>
+    <div class="dungeon-title">BU GECE<br>DUNGEON!</div>
+    <div class="tonight-tag">⚔️ AKŞAM ÜZERİ · TURTLE WOW ⚔️</div>
+  </div>
+
+  <div class="party-section">
+    <div class="party-label">— PARTY HAZIR, BOSS SINIRLI —</div>
+    <div class="chars">
+
+      <div class="char">
+        <div class="av av-heal">🧝‍♀️</div>
+        <div class="badge b-heal">✨ HEAL</div>
+      </div>
+
+      <div class="char">
+        <div class="av av-rogue">🥷</div>
+        <div class="badge b-rogue">🗡️ ROGUE</div>
+      </div>
+
+      <!-- PALADIN: kadın elf + kılıç üstüne bindirilmiş -->
+      <div class="char">
+        <div class="av av-pala">
+          <div class="pala-stack">
+            🧝‍♀️
+            <span class="pala-sword">⚔️</span>
+          </div>
+        </div>
+        <div class="badge b-pala">🛡️ PALADİN</div>
+      </div>
+
+      <div class="arrow-right">⟶</div>
+
+      <div class="boss-wrap">
+        <div class="boss-av">👾</div>
+        <div class="badge boss-badge">💀 BOSS</div>
+        <div class="boss-hp"><div class="boss-hp-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-bubble">
+    <div class="line">
+      Party <span class="g">tamam</span>, zindan <span class="o">açık</span>, boss <span class="r">hazır</span>.<br>
+      <span class="y">Heal</span> buff'unu hazırladı 💊<br>
+      <span class="p">Rogue</span> zaten stealth'te, sizi görmüyor bile 🥷<br>
+      <span class="y">Paladin</span> kapıda bekliyor, saati soruyor 🛡️<br><br>
+      <span class="r">Gelmezsen:</span> sana açık bırakılan slot'a<br>
+      <b>random birini</b> alırız. Sonra üzülme. 🙂
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="dungeon-icon">🐢</div>
+    <div class="footer-center">
+      <div class="footer-title">DUNGEON NIGHT</div>
+      <div class="footer-sub">TURTLE WOW · BU AKŞAM</div>
+    </div>
+    <div class="footer-right">Gelmeyen<br>loot alamaz. 😇</div>
+  </div>
+</div>
